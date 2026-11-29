@@ -1,4 +1,3 @@
-Markdown
 # ForgeAI
 
 **Author:** Harsh Vardhan Singh  
