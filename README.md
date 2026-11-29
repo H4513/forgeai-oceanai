@@ -5,7 +5,7 @@ Markdown
 **Live App:** https://forgeai-oceanai-assignment.streamlit.app/  
 **Demo Video:** https://drive.google.com/file/d/1dahNT0Eav_enxzX9tdecIKjXAJWgIJRj/view?usp=sharing  
 
-ForgeAI is an automated agent builder created for the OceanAI Junior GenAI Engineer assignment. You give it a one-paragraph brief and a folder of domain documents, and it handles the rest: checking if the docs actually cover the brief, generating an agent config (`agent_definition.yaml`), writing a 24-case eval suite, running a separate judge model, and iterating on the prompt and retrieval settings until the score stops improving.
+ForgeAI is an auto-engine to support completion of the ‘OceanAI Junior GenAI Engineer’ project. It takes a summary paragraph describing your project and a folder of relevant information sources and then: Assesses whether the information sources are appropriate for your summary. Creates a file which describes how to set up an agent (agent_definition.yaml). Produces 24 test cases. Uses a dedicated assessment agent. Continually fine-tunes the agents prompt and search parameters to maximise the assessment score.
 
 ---
 
@@ -13,11 +13,12 @@ ForgeAI is an automated agent builder created for the OceanAI Junior GenAI Engin
 
 The pipeline lives under `forgeai/pipeline/` and runs in sequence:
 
-1. **Intake & Groundability Guard:** Parses the brief and checks whether the supplied documents actually contain the domain terms needed to answer it.
-2. **Agent Generation & Prompt Tournament:** Generates the agent definition, attaches only the tools the brief actually requires, and benchmarks multiple candidate system prompts before picking the winner.
-3. **Eval Generation & Separate Judging:** Builds a 24-case test set (including edge cases and out-of-scope queries). To avoid self-evaluation bias, I configured Groq to run `openai/gpt-oss-20b` for the agent and `openai/gpt-oss-120b` as the judge.
-4. **Targeted Optimization:** Reads the failure breakdown (e.g., hallucinations, missed citations) and adjusts retrieval parameters (`top_k`, `min_score`) or prompt guardrails across iterations, stopping early if gains plateau.
-5. **Honest Quality Report:** Outputs `quality_report.md` alongside the raw JSON/YAML artifacts. Instead of weakening the judge to force a 100% score, remaining failures are kept in the report with a diagnosis of why they failed.
+1. **Intake & Groundability Guard:** Analyses the brief and determines if key terms exist within the set of provided documents, to answer it.
+2. **Agent Generation & Prompt Tournament:** Produces an agent specification and includes just those tools that are relevant to the brief. A number of different prompts are then analysed and the best is selected.
+3. **Eval Generation & Separate Judging:** Produces 24 evaluation examples (including boundary and out of scope questions). To prevent evaluation bias, I instructed Groq to use `openai/gpt-oss-20b` for the agent and `openai/gpt-oss-120b` as the assessor.
+4. **Targeted Optimization:** Using analysis of where the system has failed (such as hallucination and/or incorrect referencing), the search settings (`top_k`, `min_score`) and/or prompt constraints are refined. If there is no further improvement, the optimisation process terminates.
+5. **Honest Quality Report:** In addition to the primary JSON/YAML files, a `quality_report.md` file is produced. Rather than reducing the assessor's capability to artificially achieve a perfect score, the system's continuing failings are documented, together with an analysis of their cause.
+
 
 ---
 
