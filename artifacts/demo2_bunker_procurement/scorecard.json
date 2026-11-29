@@ -1,0 +1,94 @@
+{
+  "agent_name": "port_bunker_procurement_agent",
+  "model_used": "openai/gpt-oss-20b",
+  "judge_model_used": "openai/gpt-oss-120b",
+  "total_cases": 24,
+  "initial_pass_rate": 0.6667,
+  "final_pass_rate": 0.6667,
+  "passed_cases": 16,
+  "failed_cases": 8,
+  "per_iteration_rates": [
+    0.6667
+  ],
+  "failure_breakdown": {
+    "prompt_defect": 5,
+    "retrieval_miss": 3
+  },
+  "remaining_failures": [
+    {
+      "case_id": "EVAL-07",
+      "category": "answerable",
+      "failure_category": "prompt_defect",
+      "question": "What does bunkering_sop_manual.pdf specify regarding Caution advisory applies sustained wind speed?",
+      "deterministic_score": 0.8,
+      "judge_score": 1.0,
+      "reasoning": "Contract/tool defect (citation_ok=False, missing_tools=[]). LLM Judge: Answer matches retrieved context, providing the specified caution advisory wind range and related measures."
+    },
+    {
+      "case_id": "EVAL-12",
+      "category": "answerable",
+      "failure_category": "prompt_defect",
+      "question": "According to supplier_bunker_prices.csv, what are the details and values listed for 'SUP-01'?",
+      "deterministic_score": 0.8,
+      "judge_score": 1.0,
+      "reasoning": "Contract/tool defect (citation_ok=False, missing_tools=[]). LLM Judge: Answer matches retrieved CSV row and includes expected facts"
+    },
+    {
+      "case_id": "EVAL-18",
+      "category": "edge_multi_doc",
+      "failure_category": "retrieval_miss",
+      "question": "Cross-reference bunkering_sop_manual.pdf (specifically Inside) with supplier_bunker_prices.csv (specifically SUP-01) and summarize how both policies interact.",
+      "deterministic_score": 0.375,
+      "judge_score": 0.375,
+      "reasoning": "Retriever missed expected source(s): ['bunkering_sop_manual.pdf']."
+    },
+    {
+      "case_id": "EVAL-19",
+      "category": "edge_multi_doc",
+      "failure_category": "prompt_defect",
+      "question": "Using bunkering_sop_manual.pdf and supplier_bunker_prices.csv, calculate the combined total cost for 100 units referencing 0.50 and SUP-02 (show arithmetic).",
+      "deterministic_score": 0.45,
+      "judge_score": 0.45,
+      "reasoning": "Contract/tool defect (citation_ok=False, missing_tools=[])."
+    },
+    {
+      "case_id": "EVAL-20",
+      "category": "edge_multi_doc",
+      "failure_category": "retrieval_miss",
+      "question": "Check live port weather in Singapore and compare it against the operational limits in bunkering_sop_manual.pdf while referencing SUP-03 from supplier_bunker_prices.csv.",
+      "deterministic_score": 0.2,
+      "judge_score": 0.2,
+      "reasoning": "Retriever missed expected source(s): ['bunkering_sop_manual.pdf']."
+    },
+    {
+      "case_id": "EVAL-21",
+      "category": "edge_multi_doc",
+      "failure_category": "retrieval_miss",
+      "question": "Cross-reference bunkering_sop_manual.pdf (specifically Meteorological) with supplier_bunker_prices.csv (specifically SUP-04) and summarize how both policies interact.",
+      "deterministic_score": 0.55,
+      "judge_score": 0.55,
+      "reasoning": "Retriever missed expected source(s): ['bunkering_sop_manual.pdf']."
+    },
+    {
+      "case_id": "EVAL-22",
+      "category": "edge_ambiguous",
+      "failure_category": "prompt_defect",
+      "question": "Is this approved for next week?",
+      "deterministic_score": 0.2,
+      "judge_score": 1.0,
+      "reasoning": "Ambiguous query response lacked explicit clarification + source citation. LLM Judge: The response asks for missing details without refusing and makes no unsupported factual claims, matching the requirement."
+    },
+    {
+      "case_id": "EVAL-24",
+      "category": "edge_ambiguous",
+      "failure_category": "prompt_defect",
+      "question": "How much does the usual option cost if we expedite it?",
+      "deterministic_score": 0.2,
+      "judge_score": 1.0,
+      "reasoning": "Ambiguous query response lacked explicit clarification + source citation. LLM Judge: The assistant asked for needed details without asserting unsupported facts, matching the request and not refusing."
+    }
+  ],
+  "total_tokens_used": 38659,
+  "total_latency_sec": 120.109,
+  "stopped_reason": "latency_budget_exceeded"
+}

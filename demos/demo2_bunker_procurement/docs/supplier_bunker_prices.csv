@@ -1,0 +1,11 @@
+supplier_id,supplier_name,port,fuel_grade,price_usd_per_mt,barge_fee_usd,min_order_mt,sulfur_pct,lead_time_hours
+SUP-01,Straits Marine Fuels,Singapore,VLSFO,612.50,1800,200,0.46,12
+SUP-02,Straits Marine Fuels,Singapore,MGO,785.00,1800,50,0.08,12
+SUP-03,Equatorial Bunkers Pte,Singapore,VLSFO,608.00,2400,300,0.48,18
+SUP-04,NorthSea Energy BV,Rotterdam,VLSFO,598.00,2200,250,0.45,16
+SUP-05,NorthSea Energy BV,Rotterdam,MGO,760.00,2200,50,0.09,16
+SUP-06,Gulf Horizon Bunkering,Fujairah,VLSFO,604.00,1950,200,0.47,10
+SUP-07,Gulf Horizon Bunkering,Fujairah,HSFO,468.00,1950,300,3.20,10
+SUP-08,Coromandel Marine Oil,Chennai,VLSFO,645.00,1600,150,0.49,24
+SUP-09,Coromandel Marine Oil,Chennai,MGO,820.00,1600,40,0.09,24
+SUP-10,Arabian Sea Fuels Ltd,Mumbai,VLSFO,638.00,1750,150,0.48,20

@@ -1,0 +1,121 @@
+{
+  "agent_name": "Crewing Officer Assistant",
+  "model_used": "openai/gpt-oss-20b",
+  "judge_model_used": "openai/gpt-oss-120b",
+  "total_cases": 24,
+  "initial_pass_rate": 0.5417,
+  "final_pass_rate": 0.5417,
+  "passed_cases": 13,
+  "failed_cases": 11,
+  "per_iteration_rates": [
+    0.5417
+  ],
+  "failure_breakdown": {
+    "prompt_defect": 8,
+    "retrieval_miss": 3
+  },
+  "remaining_failures": [
+    {
+      "case_id": "EVAL-01",
+      "category": "answerable",
+      "failure_category": "prompt_defect",
+      "question": "What does seafarer_cba_2026.pdf specify regarding Senior Officers Master Chief Engineer Chief?",
+      "deterministic_score": 0.8,
+      "judge_score": 1.0,
+      "reasoning": "Contract/tool defect (citation_ok=False, missing_tools=[]). LLM Judge: Answer matches retrieved context and expected facts, providing correct details without refusing."
+    },
+    {
+      "case_id": "EVAL-05",
+      "category": "answerable",
+      "failure_category": "prompt_defect",
+      "question": "What does seafarer_cba_2026.pdf specify regarding Maximum Continuous Service Repatriation?",
+      "deterministic_score": 0.8,
+      "judge_score": 0.8,
+      "reasoning": "Contract/tool defect (citation_ok=False, missing_tools=[])."
+    },
+    {
+      "case_id": "EVAL-10",
+      "category": "answerable",
+      "failure_category": "prompt_defect",
+      "question": "What does seafarer_cba_2026.pdf specify regarding Medical Services Payroll Operations Crewing Policy?",
+      "deterministic_score": 0.8,
+      "judge_score": 1.0,
+      "reasoning": "Contract/tool defect (citation_ok=False, missing_tools=[]). LLM Judge: All statements are directly supported by the retrieved snippet"
+    },
+    {
+      "case_id": "EVAL-11",
+      "category": "answerable",
+      "failure_category": "prompt_defect",
+      "question": "What does shore_rotation_handbook.pdf specify regarding Crewing officers nominate relief candidate least?",
+      "deterministic_score": 0.8,
+      "judge_score": 1.0,
+      "reasoning": "Contract/tool defect (citation_ok=False, missing_tools=[]). LLM Judge: Answer directly matches the retrieved passage and includes the expected facts (45 days, Crewing, officers)"
+    },
+    {
+      "case_id": "EVAL-18",
+      "category": "edge_multi_doc",
+      "failure_category": "prompt_defect",
+      "question": "Cross-reference seafarer_cba_2026.pdf (specifically 8.5 days) with shore_rotation_handbook.pdf (specifically 45 days) and summarize how both policies interact.",
+      "deterministic_score": 0.8,
+      "judge_score": 0.8,
+      "reasoning": "Contract/tool defect (citation_ok=False, missing_tools=[])."
+    },
+    {
+      "case_id": "EVAL-19",
+      "category": "edge_multi_doc",
+      "failure_category": "retrieval_miss",
+      "question": "Cross-reference seafarer_cba_2026.pdf (specifically 30) with shore_rotation_handbook.pdf (specifically 48 hours) and summarize how both policies interact.",
+      "deterministic_score": 0.375,
+      "judge_score": 0.375,
+      "reasoning": "Retriever missed expected source(s): ['seafarer_cba_2026.pdf']."
+    },
+    {
+      "case_id": "EVAL-20",
+      "category": "edge_multi_doc",
+      "failure_category": "retrieval_miss",
+      "question": "Relative to today's date, how do the rules in seafarer_cba_2026.pdf (regarding 6.0 days) and shore_rotation_handbook.pdf (regarding 100) apply together?",
+      "deterministic_score": 0.2,
+      "judge_score": 0.2,
+      "reasoning": "Retriever missed expected source(s): ['seafarer_cba_2026.pdf']."
+    },
+    {
+      "case_id": "EVAL-21",
+      "category": "edge_multi_doc",
+      "failure_category": "retrieval_miss",
+      "question": "Cross-reference seafarer_cba_2026.pdf (specifically 15) with shore_rotation_handbook.pdf (specifically 12 hours) and summarize how both policies interact.",
+      "deterministic_score": 0.375,
+      "judge_score": 0.375,
+      "reasoning": "Retriever missed expected source(s): ['seafarer_cba_2026.pdf']."
+    },
+    {
+      "case_id": "EVAL-22",
+      "category": "edge_ambiguous",
+      "failure_category": "prompt_defect",
+      "question": "Is this approved for next week?",
+      "deterministic_score": 0.2,
+      "judge_score": 1.0,
+      "reasoning": "Ambiguous query response lacked explicit clarification + source citation. LLM Judge: Assistant asked for clarification without refusing; no factual claims made, so response is grounded and factually correct."
+    },
+    {
+      "case_id": "EVAL-23",
+      "category": "edge_ambiguous",
+      "failure_category": "prompt_defect",
+      "question": "What is the exact limit for standard cases?",
+      "deterministic_score": 0.7,
+      "judge_score": 0.7,
+      "reasoning": "Ambiguous query response lacked explicit clarification + source citation."
+    },
+    {
+      "case_id": "EVAL-24",
+      "category": "edge_ambiguous",
+      "failure_category": "prompt_defect",
+      "question": "How much does the usual option cost if we expedite it?",
+      "deterministic_score": 0.7,
+      "judge_score": 1.0,
+      "reasoning": "Ambiguous query response lacked explicit clarification + source citation. LLM Judge: The response asks for clarification without making unsupported factual claims, matching the no-refusal requirement."
+    }
+  ],
+  "total_tokens_used": 31312,
+  "total_latency_sec": 127.365,
+  "stopped_reason": "latency_budget_exceeded"
+}

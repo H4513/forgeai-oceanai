@@ -1,0 +1,11 @@
+pydantic>=2.6.0
+pypdf>=4.0.0
+pyyaml>=6.0.1
+pandas>=2.1.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+streamlit>=1.36.0
+pytest>=8.0.0
+reportlab>=4.1.0
+
+-e .

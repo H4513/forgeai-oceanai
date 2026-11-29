@@ -1,0 +1,1 @@
+I need an assistant for crewing officers that answers maritime crew leave, contract expiry, repatriation, and shore-rotation eligibility questions relative to today's date using our CBA and shore-rotation handbook. It must refuse personal payroll, medical diagnosis, and live weather requests.

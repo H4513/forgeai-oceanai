@@ -1,0 +1,1 @@
+I need a port bunker procurement and weather advisor for fleet operators that looks up supplier fuel prices from our CSV table, calculates total bunker order costs including barge fees, and checks live port weather and wind speed against our bunkering SOP safety thresholds.
